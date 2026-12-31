@@ -2,7 +2,7 @@ name: Publish Docker image
 
 on:
   push:
-    tags: ['**']
+    tags: ['v2.*']
 
 permissions:
   contents: read
@@ -94,12 +94,12 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ github.token }}
 
-      - name: Publish both architectures under the release tag and latest
+      - name: Publish both architectures under the release tag and v2
         env:
           AMD64: ${{ needs.build.outputs.amd64 }}
           ARM64: ${{ needs.build.outputs.arm64 }}
         run: |
           docker buildx imagetools create \
-            --tag "$IMAGE:$GITHUB_REF_NAME" --tag "$IMAGE:latest" \
+            --tag "$IMAGE:$GITHUB_REF_NAME" --tag "$IMAGE:v2" \
             "$IMAGE@${AMD64:?}" "$IMAGE@${ARM64:?}"
           docker buildx imagetools inspect "$IMAGE:$GITHUB_REF_NAME"
