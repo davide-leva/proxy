@@ -1,0 +1,57 @@
+name: Check upstream v2 releases
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: upstream-v2
+
+jobs:
+  check:
+    if: github.repository == 'davide-leva/proxy' && github.ref == 'refs/heads/v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: v2
+          fetch-depth: 0
+
+      - name: Propose the latest stable v2 tag without merging it
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          upstream=https://github.com/NginxProxyManager/nginx-proxy-manager
+          tag=$(git ls-remote --refs --tags "$upstream.git" 'v2.*' |
+            cut -f2 | sed -nE 's|^refs/tags/(v2\.[0-9]+\.[0-9]+)$|\1|p' | sort -V | tail -1)
+          [[ -n "$tag" ]] || { echo "::error::No stable v2 tag found"; exit 1; }
+          echo "Checking $tag against v2" | tee -a "$GITHUB_STEP_SUMMARY"
+          git fetch --no-tags "$upstream.git" "refs/tags/$tag"
+          commit=$(git rev-parse 'FETCH_HEAD^{commit}')
+          # Upstream sometimes tags a merge with the same tree as the shared base.
+          base=$(git merge-base HEAD "$commit")
+          if git diff --quiet "$base" "$commit" || git diff --quiet HEAD "$commit"; then
+            echo "No incoming changes." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          branch="sync/upstream-$tag"
+          existing=$(gh pr list --base v2 --head "$branch" --state all --limit 1 --json url --jq '.[0].url // empty')
+          if [[ -n "$existing" ]]; then
+            echo "Already proposed in $existing" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          # Keep the original history, even if merging will require conflict resolution.
+          git push origin "$commit:refs/heads/$branch"
+          gh pr create --base v2 --head "$branch" --title "Merge upstream $tag into v2" \
+            --body "Review [upstream $tag]($upstream/releases/tag/$tag) at $commit. Use a merge commit to preserve upstream history." \
+            | tee -a "$GITHUB_STEP_SUMMARY"
