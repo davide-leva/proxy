@@ -49,22 +49,30 @@ func Login(in TokenRequest) (any, error) {
 	if scope != scopeUser && !contains([]string(row.Roles), scope) {
 		return nil, errs.Auth("Invalid scope: "+scope, "")
 	}
-	enabled, err := twoFAEnabled(row.ID)
+	return completeLogin(row.ID, scope, in.Expiry)
+}
+
+// LoginOIDC uses the same local second factor as a password login.
+func LoginOIDC(id uint) (any, error) {
+	return completeLogin(id, scopeUser, defaultExpiry)
+}
+
+func completeLogin(id uint, scope, expiry string) (any, error) {
+	enabled, err := twoFAEnabled(id)
 	if err != nil {
 		return nil, err
 	}
 	if enabled {
-		issued, err := token.Sign(row.ID, []string{"2fa-challenge"}, "5m")
+		issued, err := token.Sign(id, []string{"2fa-challenge"}, "5m")
 		if err != nil {
 			return nil, err
 		}
 		return ChallengeResult{Requires2FA: true, ChallengeToken: issued.Token}, nil
 	}
-	expiry := in.Expiry
 	if expiry == "" {
 		expiry = defaultExpiry
 	}
-	return signUser(row.ID, scope, expiry)
+	return signUser(id, scope, expiry)
 }
 
 // Refresh is exported.

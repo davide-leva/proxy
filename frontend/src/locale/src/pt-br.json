@@ -635,6 +635,51 @@
 	"offline": {
 		"defaultMessage": "Offline"
 	},
+	"oidc.clientId": {
+		"defaultMessage": "ID do cliente"
+	},
+	"oidc.enable": {
+		"defaultMessage": "Ativar OpenID Connect"
+	},
+	"oidc.failed": {
+		"defaultMessage": "Falha ao entrar com OpenID Connect. Tente novamente ou use sua senha local."
+	},
+	"oidc.help": {
+		"defaultMessage": "Somente usuários locais ativos com o mesmo e-mail verificado podem entrar. A autenticação local em duas etapas continua válida."
+	},
+	"oidc.issuer": {
+		"defaultMessage": "URL do emissor (HTTPS)"
+	},
+	"oidc.keep": {
+		"defaultMessage": "Deixe em branco para manter o segredo salvo."
+	},
+	"oidc.load-error": {
+		"defaultMessage": "Não foi possível carregar as configurações do OpenID Connect."
+	},
+	"oidc.origin": {
+		"defaultMessage": "URL pública do painel de administração (HTTPS, sem caminho)"
+	},
+	"oidc.provider-name": {
+		"defaultMessage": "Nome do provedor (opcional)"
+	},
+	"oidc.redirect": {
+		"defaultMessage": "Registre este URI de redirecionamento no provedor"
+	},
+	"oidc.save-error": {
+		"defaultMessage": "Não foi possível salvar. Verifique as URLs HTTPS e as credenciais do cliente."
+	},
+	"oidc.saved": {
+		"defaultMessage": "Configurações do OpenID Connect salvas."
+	},
+	"oidc.secret": {
+		"defaultMessage": "Segredo do cliente"
+	},
+	"oidc.sign-in": {
+		"defaultMessage": "Entrar com {provider}"
+	},
+	"oidc.title": {
+		"defaultMessage": "OpenID Connect"
+	},
 	"online": {
 		"defaultMessage": "Online"
 	},

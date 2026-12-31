@@ -635,6 +635,51 @@
 	"offline": {
 		"defaultMessage": "Offline"
 	},
+	"oidc.clientId": {
+		"defaultMessage": "Client ID"
+	},
+	"oidc.enable": {
+		"defaultMessage": "Enable OpenID Connect"
+	},
+	"oidc.failed": {
+		"defaultMessage": "OpenID Connect sign-in failed. Try again or use your local password."
+	},
+	"oidc.help": {
+		"defaultMessage": "Only active local users with a matching verified email can sign in. Local two-factor authentication still applies."
+	},
+	"oidc.issuer": {
+		"defaultMessage": "Issuer URL (HTTPS)"
+	},
+	"oidc.keep": {
+		"defaultMessage": "Leave blank to keep the stored secret."
+	},
+	"oidc.load-error": {
+		"defaultMessage": "Unable to load OpenID Connect settings."
+	},
+	"oidc.origin": {
+		"defaultMessage": "Public URL of the admin panel (HTTPS, no path)"
+	},
+	"oidc.provider-name": {
+		"defaultMessage": "Provider name (optional)"
+	},
+	"oidc.redirect": {
+		"defaultMessage": "Register this redirect URI with the provider"
+	},
+	"oidc.save-error": {
+		"defaultMessage": "Unable to save. Check the HTTPS URLs and client credentials."
+	},
+	"oidc.saved": {
+		"defaultMessage": "OpenID Connect settings saved."
+	},
+	"oidc.secret": {
+		"defaultMessage": "Client secret"
+	},
+	"oidc.sign-in": {
+		"defaultMessage": "Sign in with {provider}"
+	},
+	"oidc.title": {
+		"defaultMessage": "OpenID Connect"
+	},
 	"online": {
 		"defaultMessage": "Online"
 	},

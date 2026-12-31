@@ -304,6 +304,29 @@
 				"$ref": "./paths/settings/settingID/put.json"
 			}
 		},
+		"/oidc/status": {
+			"get": {
+				"$ref": "./paths/oidc/get-status.json"
+			}
+		},
+		"/oidc/config": {
+			"get": {
+				"$ref": "./paths/oidc/get-config.json"
+			},
+			"put": {
+				"$ref": "./paths/oidc/put-config.json"
+			}
+		},
+		"/oidc/start": {
+			"post": {
+				"$ref": "./paths/oidc/post-start.json"
+			}
+		},
+		"/oidc/finish": {
+			"post": {
+				"$ref": "./paths/oidc/post-finish.json"
+			}
+		},
 		"/tokens": {
 			"get": {
 				"$ref": "./paths/tokens/get.json"

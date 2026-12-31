@@ -1,0 +1,38 @@
+{
+	"operationId": "getOidcStatus",
+	"summary": "Check OIDC availability",
+	"tags": [
+		"tokens"
+	],
+	"responses": {
+		"200": {
+			"description": "Success",
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"additionalProperties": false,
+						"properties": {
+							"enabled": {
+								"type": "boolean"
+							},
+							"origin": {
+								"type": "string",
+								"maxLength": 2048
+							},
+							"provider_name": {
+								"type": "string",
+								"maxLength": 64
+							}
+						},
+						"required": [
+							"enabled",
+							"origin",
+							"provider_name"
+						]
+					}
+				}
+			}
+		}
+	}
+}

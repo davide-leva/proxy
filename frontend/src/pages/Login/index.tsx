@@ -6,6 +6,7 @@ import { useAuthState } from "src/context";
 import { useHealth } from "src/hooks";
 import { intl, T } from "src/locale";
 import { validateEmail, validateString } from "src/modules/Validations";
+import OidcLogin from "./OidcLogin";
 import styles from "./index.module.css";
 
 function TwoFactorForm() {
@@ -162,6 +163,7 @@ function LoginForm() {
 					</Form>
 				)}
 			</Formik>
+			<OidcLogin />
 		</>
 	);
 }

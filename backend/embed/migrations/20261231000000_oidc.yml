@@ -1,0 +1,17 @@
+operations:
+  - createTable:
+      name: oidc_config
+      ifNotExists: true
+      columns:
+        - { name: id, type: integer, primaryKey: true }
+        - { name: config, type: text, nullable: false }
+  - createTable:
+      name: oidc_identity
+      ifNotExists: true
+      columns:
+        - { name: provider, type: string, length: 64, nullable: false }
+        - { name: subject, type: string, length: 64, nullable: false }
+        - { name: user_id, type: integer, nullable: false }
+      primaryKey: [provider, subject]
+      uniques:
+        - { name: oidc_identity_provider_user_id_unique, columns: [provider, user_id] }

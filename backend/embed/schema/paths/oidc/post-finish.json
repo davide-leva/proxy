@@ -1,0 +1,51 @@
+{
+	"operationId": "postOidcFinish",
+	"summary": "Redeem a single-use OIDC transaction",
+	"tags": [
+		"tokens"
+	],
+	"requestBody": {
+		"required": true,
+		"content": {
+			"application/json": {
+				"schema": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"handle": {
+							"type": "string",
+							"maxLength": 128
+						},
+						"query": {
+							"type": "string",
+							"maxLength": 16384
+						}
+					},
+					"required": [
+						"handle",
+						"query"
+					]
+				}
+			}
+		}
+	},
+	"responses": {
+		"200": {
+			"description": "Success",
+			"content": {
+				"application/json": {
+					"schema": {
+						"oneOf": [
+							{
+								"$ref": "../../components/token-object.json"
+							},
+							{
+								"$ref": "../../components/token-challenge.json"
+							}
+						]
+					}
+				}
+			}
+		}
+	}
+}

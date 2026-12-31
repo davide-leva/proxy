@@ -19,6 +19,7 @@ import (
 
 // RegisterIdentity is exported.
 func RegisterIdentity(r chi.Router) {
+	registerOIDC(r)
 	r.Group(func(r chi.Router) {
 		for _, p := range []string{
 			"/tokens", "/tokens/2fa", "/users", "/users/{user_id}", "/users/{user_id}/auth",

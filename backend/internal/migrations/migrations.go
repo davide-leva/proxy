@@ -178,6 +178,8 @@ func checkKnexHistory(sqlDB *sql.DB) error {
 			"upgrade to v2.17 first, start it once so it migrates the database, then upgrade to this version",
 			strings.Join(missing, ", "))
 	}
+	// The fork may already have the OIDC tables. The matching migration is idempotent.
+	delete(have, "20261231000000_oidc")
 	if len(have) > 0 {
 		unknown := slices.Sorted(maps.Keys(have))
 		return fmt.Errorf("this database has migrations this version does not know about (%s): "+

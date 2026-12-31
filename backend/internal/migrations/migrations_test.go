@@ -155,7 +155,7 @@ func TestUpFreshAndRepeat(t *testing.T) {
 	if err := Up(); err != nil {
 		t.Fatal(err)
 	}
-	if got := history(t, sqlDB); !slices.Equal(got, []int64{20261221000000, lastBaselineVersion}) {
+	if got := history(t, sqlDB); !slices.Equal(got, []int64{20261221000000, lastBaselineVersion, 20261231000000}) {
 		t.Fatalf("history = %v", got)
 	}
 	if err := up(sqlDB, "nope", embedded(t)); err == nil {
@@ -180,7 +180,7 @@ func TestUpgradeFromKnexMatchesFreshSchema(t *testing.T) {
 	if err := Up(); err != nil {
 		t.Fatal(err)
 	}
-	if got := history(t, legacy); !slices.Equal(got, []int64{20261221000000, lastBaselineVersion}) {
+	if got := history(t, legacy); !slices.Equal(got, []int64{20261221000000, lastBaselineVersion, 20261231000000}) {
 		t.Fatalf("history = %v", got)
 	}
 	got := columns(t, legacy)
@@ -213,7 +213,7 @@ func TestUpgradeFromKnexRunsLaterMigrations(t *testing.T) {
 		if _, err := sqlDB.Exec("SELECT later_col FROM proxy_host"); err != nil {
 			t.Fatalf("firstStart=%v: later migration did not run: %v", firstStart, err)
 		}
-		if got := history(t, sqlDB); len(got) != 3 || got[2] != 20991231000000 {
+		if got := history(t, sqlDB); len(got) != 4 || got[3] != 20991231000000 {
 			t.Fatalf("firstStart=%v: history = %v", firstStart, got)
 		}
 	}
@@ -257,5 +257,28 @@ func TestForeignMigrationsTableIsFreshInstall(t *testing.T) {
 	}
 	if _, err := sqlDB.Exec("SELECT trust_forwarded_proto FROM proxy_host"); err != nil {
 		t.Fatalf("initial schema was not applied: %v", err)
+	}
+}
+
+func TestUpgradeFromKnexPreservesOIDC(t *testing.T) {
+	db := open(t)
+	loadFixture(t, db, "knex_complete.sql")
+	for _, q := range []string{
+		"INSERT INTO migrations (name,batch) VALUES ('20261231000000_oidc.js',2)",
+		"CREATE TABLE oidc_config (id INTEGER PRIMARY KEY, config TEXT NOT NULL)",
+		"CREATE TABLE oidc_identity (provider TEXT, subject TEXT, user_id INTEGER, PRIMARY KEY(provider,subject), UNIQUE(provider,user_id))",
+		"INSERT INTO oidc_config VALUES (1,'{}')",
+		"INSERT INTO oidc_identity VALUES ('p','s',42)",
+	} {
+		if _, err := db.Exec(q); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := Up(); err != nil {
+		t.Fatal(err)
+	}
+	var id int
+	if err := db.QueryRow("SELECT user_id FROM oidc_identity,oidc_config WHERE config='{}' AND subject='s'").Scan(&id); err != nil || id != 42 {
+		t.Fatal(id, err)
 	}
 }
