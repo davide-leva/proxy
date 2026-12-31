@@ -626,6 +626,51 @@
 	"offline": {
 		"defaultMessage": "Ngoại tuyến"
 	},
+	"oidc.clientId": {
+		"defaultMessage": "Mã máy khách"
+	},
+	"oidc.enable": {
+		"defaultMessage": "Bật OpenID Connect"
+	},
+	"oidc.failed": {
+		"defaultMessage": "Đăng nhập bằng OpenID Connect thất bại. Hãy thử lại hoặc dùng mật khẩu cục bộ."
+	},
+	"oidc.help": {
+		"defaultMessage": "Chỉ tài khoản cục bộ đang hoạt động có địa chỉ email đã xác minh trùng khớp mới có thể đăng nhập. Xác thực hai yếu tố cục bộ vẫn được áp dụng."
+	},
+	"oidc.issuer": {
+		"defaultMessage": "URL của nhà phát hành (HTTPS)"
+	},
+	"oidc.keep": {
+		"defaultMessage": "Để trống để giữ bí mật đã lưu."
+	},
+	"oidc.load-error": {
+		"defaultMessage": "Không thể tải cài đặt OpenID Connect."
+	},
+	"oidc.origin": {
+		"defaultMessage": "URL công khai của trang quản trị (HTTPS, không có đường dẫn)"
+	},
+	"oidc.provider-name": {
+		"defaultMessage": "Tên nhà cung cấp (không bắt buộc)"
+	},
+	"oidc.redirect": {
+		"defaultMessage": "Đăng ký URI chuyển hướng này với nhà cung cấp"
+	},
+	"oidc.save-error": {
+		"defaultMessage": "Không thể lưu. Hãy kiểm tra URL HTTPS và thông tin xác thực của máy khách."
+	},
+	"oidc.saved": {
+		"defaultMessage": "Đã lưu cài đặt OpenID Connect."
+	},
+	"oidc.secret": {
+		"defaultMessage": "Bí mật máy khách"
+	},
+	"oidc.sign-in": {
+		"defaultMessage": "Đăng nhập bằng {provider}"
+	},
+	"oidc.title": {
+		"defaultMessage": "Cài đặt OpenID Connect"
+	},
 	"online": {
 		"defaultMessage": "Trực tuyến"
 	},

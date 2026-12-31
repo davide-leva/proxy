@@ -4,10 +4,11 @@ import { useIntervalWhen } from "rooks";
 import {
 	getToken,
 	isTwoFactorChallenge,
+	type LoginResponse,
 	loginAsUser,
 	refreshToken,
-	verify2FA,
 	type TokenResponse,
+	verify2FA,
 } from "src/api/backend";
 import AuthStore from "src/modules/AuthStore";
 
@@ -20,6 +21,7 @@ export interface TwoFactorChallenge {
 export interface AuthContextType {
 	authenticated: boolean;
 	twoFactorChallenge: TwoFactorChallenge | null;
+	acceptLogin: (response: LoginResponse) => void;
 	login: (username: string, password: string) => Promise<void>;
 	verifyTwoFactor: (code: string) => Promise<void>;
 	cancelTwoFactor: () => void;
@@ -48,7 +50,10 @@ function AuthProvider({ children, tokenRefreshInterval = 5 * 60 * 1000 }: Props)
 	};
 
 	const login = async (identity: string, secret: string) => {
-		const response = await getToken(identity, secret);
+		acceptLogin(await getToken(identity, secret));
+	};
+
+	const acceptLogin = (response: LoginResponse) => {
 		if (isTwoFactorChallenge(response)) {
 			setTwoFactorChallenge({ challengeToken: response.challengeToken });
 			return;
@@ -106,6 +111,7 @@ function AuthProvider({ children, tokenRefreshInterval = 5 * 60 * 1000 }: Props)
 		authenticated,
 		twoFactorChallenge,
 		login,
+		acceptLogin,
 		verifyTwoFactor,
 		cancelTwoFactor,
 		loginAs,

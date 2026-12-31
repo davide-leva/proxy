@@ -33,7 +33,8 @@ const internal2fa = {
 	 * @returns {Promise<boolean>}
 	 */
 	isEnabled: async (userId) => {
-		const auth = await internal2fa.getUserPasswordAuth(userId);
+		// OIDC accounts can exist without a local password record.
+		const auth = await internal2fa.getUserPasswordAuth(userId, false);
 		return auth?.meta?.totp_enabled === true;
 	},
 
@@ -287,10 +288,10 @@ const internal2fa = {
 		return { backup_codes: plain };
 	},
 
-	getUserPasswordAuth: async (userId) => {
+	getUserPasswordAuth: async (userId, required = true) => {
 		const auth = await authModel.query().where("user_id", userId).andWhere("type", "password").first();
 
-		if (!auth) {
+		if (required && !auth) {
 			throw new errs.ItemNotFoundError("Auth not found");
 		}
 

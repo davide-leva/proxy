@@ -626,6 +626,51 @@
 	"offline": {
 		"defaultMessage": "Maas"
 	},
+	"oidc.clientId": {
+		"defaultMessage": "Kliendi ID"
+	},
+	"oidc.enable": {
+		"defaultMessage": "Luba OpenID Connect"
+	},
+	"oidc.failed": {
+		"defaultMessage": "OpenID Connectiga sisselogimine nurjus. Proovi uuesti või kasuta kohalikku parooli."
+	},
+	"oidc.help": {
+		"defaultMessage": "Sisse saavad logida ainult sama kinnitatud e-posti aadressiga aktiivsed kohalikud kasutajad. Kohalik kaheastmeline autentimine jääb kehtima."
+	},
+	"oidc.issuer": {
+		"defaultMessage": "Väljastaja URL (HTTPS)"
+	},
+	"oidc.keep": {
+		"defaultMessage": "Salvestatud saladuse säilitamiseks jäta väli tühjaks."
+	},
+	"oidc.load-error": {
+		"defaultMessage": "OpenID Connecti seadeid ei saanud laadida."
+	},
+	"oidc.origin": {
+		"defaultMessage": "Halduspaneeli avalik URL (HTTPS, ilma teeta)"
+	},
+	"oidc.provider-name": {
+		"defaultMessage": "Teenusepakkuja nimi (valikuline)"
+	},
+	"oidc.redirect": {
+		"defaultMessage": "Registreeri see ümbersuunamise URI teenusepakkuja juures"
+	},
+	"oidc.save-error": {
+		"defaultMessage": "Salvestamine nurjus. Kontrolli HTTPS-aadresse ja kliendi autentimisandmeid."
+	},
+	"oidc.saved": {
+		"defaultMessage": "OpenID Connecti seaded on salvestatud."
+	},
+	"oidc.secret": {
+		"defaultMessage": "Kliendi saladus"
+	},
+	"oidc.sign-in": {
+		"defaultMessage": "Logi sisse teenuse {provider} kaudu"
+	},
+	"oidc.title": {
+		"defaultMessage": "OpenID Connecti seaded"
+	},
 	"online": {
 		"defaultMessage": "Töös"
 	},

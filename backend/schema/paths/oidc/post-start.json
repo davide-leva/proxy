@@ -1,0 +1,34 @@
+{
+	"operationId": "postOidcStart",
+	"summary": "Start a sign-in from the configured origin",
+	"tags": [
+		"tokens"
+	],
+	"responses": {
+		"200": {
+			"description": "Success",
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"additionalProperties": false,
+						"properties": {
+							"handle": {
+								"type": "string",
+								"maxLength": 128
+							},
+							"url": {
+								"type": "string",
+								"maxLength": 16384
+							}
+						},
+						"required": [
+							"handle",
+							"url"
+						]
+					}
+				}
+			}
+		}
+	}
+}

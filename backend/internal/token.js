@@ -11,7 +11,7 @@ const ERROR_MESSAGE_INVALID_AUTH_I18N = "error.invalid-auth";
 const ERROR_MESSAGE_INVALID_2FA = "Invalid verification code";
 const ERROR_MESSAGE_INVALID_2FA_I18N = "error.invalid-2fa";
 
-export default {
+const internalToken = {
 	/**
 	 * @param   {Object} data
 	 * @param   {String} data.identity
@@ -22,8 +22,6 @@ export default {
 	 * @returns {Promise}
 	 */
 	getTokenFromEmail: async (data, issuer) => {
-		const Token = TokenModel();
-
 		data.scope = data.scope || "user";
 		data.expiry = data.expiry || "1d";
 
@@ -57,6 +55,11 @@ export default {
 			throw new errs.AuthError(`Invalid scope: ${data.scope}`);
 		}
 
+		return internalToken.completeLogin(user, issuer, data);
+	},
+
+	completeLogin: async (user, issuer, data = { scope: "user", expiry: "1d" }) => {
+		const Token = TokenModel();
 		// Check if 2FA is enabled
 		const has2FA = await twoFactor.isEnabled(user.id);
 		if (has2FA) {
@@ -227,3 +230,5 @@ export default {
 		};
 	},
 };
+
+export default internalToken;

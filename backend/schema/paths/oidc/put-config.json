@@ -1,0 +1,101 @@
+{
+	"operationId": "putOidcConfig",
+	"summary": "Save OIDC settings. Omit the secret to keep it for the same issuer and client.",
+	"tags": [
+		"settings"
+	],
+	"security": [
+		{
+			"bearerAuth": [
+				"admin"
+			]
+		}
+	],
+	"requestBody": {
+		"required": true,
+		"content": {
+			"application/json": {
+				"schema": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"enabled": {
+							"type": "boolean"
+						},
+						"issuer": {
+							"type": "string",
+							"maxLength": 2048
+						},
+						"client_id": {
+							"type": "string",
+							"maxLength": 512
+						},
+						"origin": {
+							"type": "string",
+							"maxLength": 2048
+						},
+						"client_secret": {
+							"type": "string",
+							"maxLength": 4096
+						},
+						"provider_name": {
+							"type": "string",
+							"maxLength": 64
+						}
+					},
+					"required": [
+						"enabled",
+						"issuer",
+						"client_id",
+						"origin"
+					]
+				}
+			}
+		}
+	},
+	"responses": {
+		"200": {
+			"description": "Success",
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"additionalProperties": false,
+						"properties": {
+							"enabled": {
+								"type": "boolean"
+							},
+							"issuer": {
+								"type": "string",
+								"maxLength": 2048
+							},
+							"client_id": {
+								"type": "string",
+								"maxLength": 512
+							},
+							"origin": {
+								"type": "string",
+								"maxLength": 2048
+							},
+							"has_secret": {
+								"type": "boolean"
+							},
+							"provider_name": {
+								"type": "string",
+								"maxLength": 64
+							}
+						},
+						"required": [
+							"enabled",
+							"issuer",
+							"client_id",
+							"origin",
+							"has_secret",
+							"provider_name"
+						]
+					}
+				}
+			}
+		}
+	}
+}
