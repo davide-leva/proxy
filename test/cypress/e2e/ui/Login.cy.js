@@ -3,8 +3,8 @@
 describe('Setup and login', () => {
 	const admin = { name: 'Cypress McGee', email: 'cypress@example.com', password: 'changeme' };
 
-	const fillLogin = (email, password) => {
-		cy.get('input[name="email"]').clear().type(email);
+	const fillLogin = (identity, password) => {
+		cy.get('input[name="identity"]').clear().type(identity);
 		cy.get('input[name="password"]').clear().type(password);
 		cy.contains('button', 'Sign in').click();
 	};
@@ -15,6 +15,7 @@ describe('Setup and login', () => {
 		cy.contains('h1', 'Welcome!');
 		cy.get('#name').type(admin.name);
 		cy.get('#email').type(admin.email);
+		cy.get('#username').type('Cypress.Admin');
 		cy.get('#password').type(admin.password);
 		cy.get('button[type="submit"]').click();
 
@@ -26,7 +27,7 @@ describe('Setup and login', () => {
 		cy.visit('/');
 		cy.contains('Login to your account');
 		fillLogin(admin.email, 'not-the-password');
-		cy.contains('.alert', 'Invalid email or password');
+		cy.contains('.alert', 'Invalid credentials');
 
 		fillLogin(admin.email, admin.password);
 		cy.contains('h2', 'Dashboard');
@@ -40,6 +41,12 @@ describe('Setup and login', () => {
 		cy.contains('Login to your account');
 		cy.reload();
 		cy.contains('Login to your account');
+	});
+
+	it('Logs in with a case-insensitive username', () => {
+		cy.visit('/');
+		fillLogin('cypress.admin', admin.password);
+		cy.contains('h2', 'Dashboard');
 	});
 
 	it('Asks for a code when two-factor authentication is on', () => {

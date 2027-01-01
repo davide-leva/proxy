@@ -3,6 +3,7 @@ package user
 import (
 	"errors"
 	"maps"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -24,6 +25,28 @@ func NoActiveUsers() (bool, error) {
 	var n int64
 	err := database.DB().Model(&model.User{}).Where("is_deleted = ?", 0).Count(&n).Error
 	return n == 0, err
+}
+
+var usernamePattern = regexp.MustCompile(`^[a-zA-Z0-9._-]{1,64}$`)
+
+// NULL lets multiple accounts opt out while the unique index guards concurrent writes.
+func availableUsername(value string, ignoreID uint) (*string, error) {
+	value = strings.TrimSpace(value)
+	if value == "" {
+		return nil, nil
+	}
+	if !usernamePattern.MatchString(value) {
+		return nil, errs.Validation("Invalid username")
+	}
+	value = strings.ToLower(value)
+	var count int64
+	if err := database.DB().Model(&model.User{}).Where("username = ? AND id <> ?", value, ignoreID).Count(&count).Error; err != nil {
+		return nil, err
+	}
+	if count > 0 {
+		return nil, errs.Validation("Username already in use")
+	}
+	return &value, nil
 }
 
 // Create is exported.
@@ -58,6 +81,10 @@ func Create(a *access.Access, in CreateUser) (*UserJSON, error) {
 	if !available {
 		return nil, errs.Validation("Email address already in use - " + email)
 	}
+	username, err := availableUsername(in.Username, 0)
+	if err != nil {
+		return nil, err
+	}
 	now := types.Now()
 	row := model.User{
 		CreatedOn:  now,
@@ -65,6 +92,7 @@ func Create(a *access.Access, in CreateUser) (*UserJSON, error) {
 		IsDisabled: types.BoolInt(disabled),
 		Email:      email,
 		Name:       in.Name,
+		Username:   username,
 		Nickname:   in.Nickname,
 		Avatar:     Avatar(email),
 		Roles:      types.JSONStrings(roles),
@@ -160,6 +188,13 @@ func Update(a *access.Access, id uint, in UpdateUser) (*UserJSON, error) {
 	if in.Name != nil {
 		updates[fieldName] = *in.Name
 	}
+	if in.Username != nil {
+		username, err := availableUsername(*in.Username, id)
+		if err != nil {
+			return nil, err
+		}
+		updates["username"] = username
+	}
 	if in.Nickname != nil {
 		updates["nickname"] = *in.Nickname
 	}
@@ -215,7 +250,7 @@ func List(a *access.Access, expand []string, search string) ([]UserJSON, error) 
 	q := database.DB().Where("is_deleted = 0").Order("name ASC")
 	if search != "" {
 		like := "%" + search + "%"
-		q = q.Where("name LIKE ? OR email LIKE ?", like, like)
+		q = q.Where("name LIKE ? OR email LIKE ? OR username LIKE ?", like, like, strings.ToLower(like))
 	}
 	if has(expand, "permissions") {
 		q = q.Preload("Permissions")
@@ -244,6 +279,7 @@ func Delete(a *access.Access, id uint) error {
 		return errs.Permission(nil)
 	}
 	err = database.DB().Model(&model.User{}).Where("id = ?", row.ID).Updates(map[string]any{
+		"username":    nil,
 		"is_deleted":  types.BoolInt(true),
 		colModifiedOn: types.Now(),
 	}).Error
@@ -256,6 +292,7 @@ func Delete(a *access.Access, id uint) error {
 // DeleteAll is exported.
 func DeleteAll() error {
 	return database.DB().Model(&model.User{}).Where("1 = 1").Updates(map[string]any{
+		"username":    nil,
 		"is_deleted":  types.BoolInt(true),
 		colModifiedOn: types.Now(),
 	}).Error
@@ -297,7 +334,7 @@ func SetPassword(a *access.Access, id uint, in AuthInput) error {
 		if in.Current == "" {
 			return errs.Validation("Current password was not supplied")
 		}
-		if err := VerifyPassword(row.Email, in.Current); err != nil {
+		if err := verifyUserPassword(row.ID, in.Current); err != nil {
 			return err
 		}
 	}
@@ -455,6 +492,7 @@ func toUserJSON(row *model.User, withPerm bool) *UserJSON {
 		IsDisabled: row.IsDisabled,
 		Email:      row.Email,
 		Name:       row.Name,
+		Username:   row.Username,
 		Nickname:   row.Nickname,
 		Avatar:     avatar,
 		Roles:      roles,

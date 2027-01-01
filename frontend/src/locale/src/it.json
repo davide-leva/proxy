@@ -395,6 +395,9 @@
 	"email-address": {
 		"defaultMessage": "Indirizzo Email"
 	},
+	"email-or-username": {
+		"defaultMessage": "Email o nome utente"
+	},
 	"empty-search": {
 		"defaultMessage": "Nessun risultato trovato"
 	},
@@ -411,13 +414,16 @@
 		"defaultMessage": "I nomi utente devono essere unici"
 	},
 	"error.invalid-auth": {
-		"defaultMessage": "Email o password non validi"
+		"defaultMessage": "Credenziali non valide"
 	},
 	"error.invalid-domain": {
 		"defaultMessage": "Dominio non valido: {domain}"
 	},
 	"error.invalid-email": {
 		"defaultMessage": "Indirizzo email non valido"
+	},
+	"error.invalid-username": {
+		"defaultMessage": "Usa fino a 64 caratteri tra lettere A-Z, numeri, punti, trattini e trattini bassi."
 	},
 	"error.max-character-length": {
 		"defaultMessage": "Lunghezza massima {max} caratter{max, plural, one {e} other {i}}"
@@ -889,6 +895,9 @@
 	},
 	"username": {
 		"defaultMessage": "Nome Utente"
+	},
+	"username-optional": {
+		"defaultMessage": "Nome utente (facoltativo)"
 	},
 	"users": {
 		"defaultMessage": "Utenti"

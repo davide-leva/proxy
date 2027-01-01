@@ -13,18 +13,35 @@ import (
 
 // VerifyPassword is exported.
 func VerifyPassword(identity, secret string) error {
-	email := strings.ToLower(strings.TrimSpace(identity))
-	var row model.User
-	err := database.DB().Where("email = ? AND is_deleted = 0 AND is_disabled = 0", email).First(&row).Error
-	hash := ""
-	if err == nil {
-		var auth model.Auth
-		if e := database.DB().Where("user_id = ? AND type = ? AND is_deleted = 0", row.ID, "password").First(&auth).Error; e == nil {
-			hash = auth.Secret
-		}
+	_, err := authenticate(identity, secret)
+	return err
+}
+
+func authenticate(identity, secret string) (*model.User, error) {
+	identity = strings.ToLower(strings.TrimSpace(identity))
+	q := database.DB().Where("is_deleted = 0 AND is_disabled = 0")
+	if strings.Contains(identity, "@") {
+		q = q.Where("email = ?", identity)
+	} else {
+		q = q.Where("username = ?", identity)
 	}
-	if err != nil || !CheckPassword(hash, secret) {
-		return errs.Auth("Invalid email or password", "error.invalid-auth")
+	var row model.User
+	if err := q.First(&row).Error; err != nil {
+		// Keep the password check equally expensive for unknown identities.
+		CheckPassword("", secret)
+		return nil, errs.Auth("Invalid credentials", "error.invalid-auth")
+	}
+	if err := verifyUserPassword(row.ID, secret); err != nil {
+		return nil, err
+	}
+	return &row, nil
+}
+
+func verifyUserPassword(id uint, secret string) error {
+	var auth model.Auth
+	err := database.DB().Where("user_id = ? AND type = ? AND is_deleted = 0", id, "password").First(&auth).Error
+	if !CheckPassword(auth.Secret, secret) || err != nil {
+		return errs.Auth("Invalid credentials", "error.invalid-auth")
 	}
 	return nil
 }
@@ -34,13 +51,9 @@ func Login(in TokenRequest) (any, error) {
 	if strings.TrimSpace(in.Identity) == "" || in.Secret == "" {
 		return nil, errs.Validation("Invalid credentials")
 	}
-	email := strings.ToLower(strings.TrimSpace(in.Identity))
-	if err := VerifyPassword(email, in.Secret); err != nil {
+	row, err := authenticate(in.Identity, in.Secret)
+	if err != nil {
 		return nil, err
-	}
-	var row model.User
-	if err := database.DB().Where("email = ? AND is_deleted = 0 AND is_disabled = 0", email).First(&row).Error; err != nil {
-		return nil, errs.Auth("Invalid email or password", "error.invalid-auth")
 	}
 	scope := in.Scope
 	if scope == "" {

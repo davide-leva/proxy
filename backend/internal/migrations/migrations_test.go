@@ -155,7 +155,7 @@ func TestUpFreshAndRepeat(t *testing.T) {
 	if err := Up(); err != nil {
 		t.Fatal(err)
 	}
-	if got := history(t, sqlDB); !slices.Equal(got, []int64{20261221000000, lastBaselineVersion, 20261231000000}) {
+	if got := history(t, sqlDB); !slices.Equal(got, []int64{20261221000000, lastBaselineVersion, 20261231000000, 20270101000000}) {
 		t.Fatalf("history = %v", got)
 	}
 	if err := up(sqlDB, "nope", embedded(t)); err == nil {
@@ -180,7 +180,7 @@ func TestUpgradeFromKnexMatchesFreshSchema(t *testing.T) {
 	if err := Up(); err != nil {
 		t.Fatal(err)
 	}
-	if got := history(t, legacy); !slices.Equal(got, []int64{20261221000000, lastBaselineVersion, 20261231000000}) {
+	if got := history(t, legacy); !slices.Equal(got, []int64{20261221000000, lastBaselineVersion, 20261231000000, 20270101000000}) {
 		t.Fatalf("history = %v", got)
 	}
 	got := columns(t, legacy)
@@ -213,7 +213,7 @@ func TestUpgradeFromKnexRunsLaterMigrations(t *testing.T) {
 		if _, err := sqlDB.Exec("SELECT later_col FROM proxy_host"); err != nil {
 			t.Fatalf("firstStart=%v: later migration did not run: %v", firstStart, err)
 		}
-		if got := history(t, sqlDB); len(got) != 4 || got[3] != 20991231000000 {
+		if got := history(t, sqlDB); len(got) != 5 || got[4] != 20991231000000 {
 			t.Fatalf("firstStart=%v: history = %v", firstStart, got)
 		}
 	}

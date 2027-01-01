@@ -37,6 +37,13 @@
 			"minLength": 1,
 			"example": "Jamie Curnow"
 		},
+		"username": {
+			"type": "string",
+			"description": "Unique case-insensitive login name. Send an empty string to remove it.",
+			"maxLength": 64,
+			"pattern": "^[a-zA-Z0-9._-]*$",
+			"example": "jamie"
+		},
 		"nickname": {
 			"type": "string",
 			"description": "Nickname",

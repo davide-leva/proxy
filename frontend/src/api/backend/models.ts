@@ -29,6 +29,7 @@ export interface User {
 	createdOn: string;
 	modifiedOn: string;
 	isDisabled: boolean;
+	username?: string;
 	email: string;
 	name: string;
 	nickname: string;

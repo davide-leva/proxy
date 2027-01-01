@@ -12,6 +12,7 @@ type UserJSON struct {
 	IsDisabled  types.BoolInt     `json:"is_disabled"`
 	Email       string            `json:"email"`
 	Name        string            `json:"name"`
+	Username    *string           `json:"username,omitempty"`
 	Nickname    string            `json:"nickname"`
 	Avatar      string            `json:"avatar"`
 	Roles       types.JSONStrings `json:"roles"`
@@ -37,6 +38,7 @@ type AuthInput struct {
 
 type CreateUser struct {
 	Name       string     `json:"name"`
+	Username   string     `json:"username"`
 	Nickname   string     `json:"nickname"`
 	Email      string     `json:"email"`
 	Roles      []string   `json:"roles"`
@@ -46,6 +48,7 @@ type CreateUser struct {
 
 type UpdateUser struct {
 	Name       *string   `json:"name"`
+	Username   *string   `json:"username"`
 	Nickname   *string   `json:"nickname"`
 	Email      *string   `json:"email"`
 	Roles      *[]string `json:"roles"`

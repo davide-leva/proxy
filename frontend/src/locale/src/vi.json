@@ -395,6 +395,9 @@
 	"email-address": {
 		"defaultMessage": "Địa chỉ email"
 	},
+	"email-or-username": {
+		"defaultMessage": "Email hoặc tên đăng nhập"
+	},
 	"empty-search": {
 		"defaultMessage": "Không có kết quả nào"
 	},
@@ -411,13 +414,16 @@
 		"defaultMessage": "Tên người dùng xác thực không được trùng nhau"
 	},
 	"error.invalid-auth": {
-		"defaultMessage": "Email hoặc mật khẩu không hợp lệ"
+		"defaultMessage": "Thông tin đăng nhập không hợp lệ"
 	},
 	"error.invalid-domain": {
 		"defaultMessage": "Tên miền không hợp lệ: {domain}"
 	},
 	"error.invalid-email": {
 		"defaultMessage": "Địa chỉ email không hợp lệ"
+	},
+	"error.invalid-username": {
+		"defaultMessage": "Dùng tối đa 64 ký tự gồm chữ cái A-Z, chữ số, dấu chấm, dấu gạch nối và dấu gạch dưới."
 	},
 	"error.max-character-length": {
 		"defaultMessage": "Độ dài tối đa là {max} ký tự"
@@ -946,6 +952,9 @@
 	},
 	"username": {
 		"defaultMessage": "Tên người dùng"
+	},
+	"username-optional": {
+		"defaultMessage": "Tên đăng nhập (không bắt buộc)"
 	},
 	"users": {
 		"defaultMessage": "Người dùng"

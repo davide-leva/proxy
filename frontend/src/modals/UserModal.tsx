@@ -5,6 +5,7 @@ import { Alert } from "react-bootstrap";
 import Modal from "react-bootstrap/Modal";
 import { Button, Loading } from "src/components";
 import { FormModal } from "src/components/Form";
+import UsernameField from "src/components/Form/UsernameField";
 import { useSetUser, useUser } from "src/hooks";
 import { intl, T } from "src/locale";
 import { validateEmail, validateString } from "src/modules/Validations";
@@ -80,6 +81,7 @@ const UserModal = EasyModal.create(({ id, visible, remove }: Props) => {
 						{
 							name: data?.name,
 							nickname: data?.nickname,
+							username: data?.username ?? "",
 							email: data?.email,
 							isAdmin: data?.roles?.includes("admin"),
 							isDisabled: data?.isDisabled,
@@ -152,6 +154,7 @@ const UserModal = EasyModal.create(({ id, visible, remove }: Props) => {
 										</div>
 									</div>
 								</div>
+								<UsernameField />
 								<div className="mb-3">
 									<Field name="email" validate={validateEmail()}>
 										{({ field, form }: any) => (

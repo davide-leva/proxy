@@ -395,6 +395,9 @@
 	"email-address": {
 		"defaultMessage": "Endereço de e-mail"
 	},
+	"email-or-username": {
+		"defaultMessage": "E-mail ou nome de usuário"
+	},
 	"empty-search": {
 		"defaultMessage": "Nenhum resultado encontrado"
 	},
@@ -411,13 +414,16 @@
 		"defaultMessage": "Os nomes de usuário das Autorizações devem ser únicos"
 	},
 	"error.invalid-auth": {
-		"defaultMessage": "E-mail ou senha inválidos"
+		"defaultMessage": "Credenciais inválidas"
 	},
 	"error.invalid-domain": {
 		"defaultMessage": "Domínio inválido: {domain}"
 	},
 	"error.invalid-email": {
 		"defaultMessage": "Endereço de e-mail inválido"
+	},
+	"error.invalid-username": {
+		"defaultMessage": "Use até 64 caracteres entre letras A-Z, números, pontos, hífens e sublinhados."
 	},
 	"error.max-character-length": {
 		"defaultMessage": "O tamanho máximo é de {max} {max, plural, one {caractere} other {caracteres}}"
@@ -946,6 +952,9 @@
 	},
 	"username": {
 		"defaultMessage": "Nome de Usuário"
+	},
+	"username-optional": {
+		"defaultMessage": "Nome de usuário (opcional)"
 	},
 	"users": {
 		"defaultMessage": "Usuários"

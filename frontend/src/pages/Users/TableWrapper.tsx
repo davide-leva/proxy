@@ -54,6 +54,7 @@ export default function TableWrapper() {
 			return (
 				item.name.toLowerCase().includes(search) ||
 				item.nickname.toLowerCase().includes(search) ||
+				item.username?.toLowerCase().includes(search) ||
 				item.email.toLowerCase().includes(search)
 			);
 		});

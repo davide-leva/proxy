@@ -76,6 +76,11 @@ export default function Table({
 					);
 				},
 			}),
+			columnHelper.accessor((row: any) => row.username, {
+				id: "username",
+				header: intl.formatMessage({ id: "username" }),
+				cell: (info) => info.getValue() || "—",
+			}),
 			columnHelper.accessor((row: any) => row.email, {
 				id: "email",
 				header: intl.formatMessage({ id: "column.email" }),

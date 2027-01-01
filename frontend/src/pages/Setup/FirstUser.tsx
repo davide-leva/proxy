@@ -2,6 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Field, Form, Formik } from "formik";
 import { useState } from "react";
 import { createUser } from "src/api/backend";
+import UsernameField from "src/components/Form/UsernameField";
 import { useAuthState } from "src/context";
 import { intl, T } from "src/locale";
 import { validateEmail, validateString } from "src/modules/Validations";
@@ -9,6 +10,7 @@ import WizardStep from "./WizardStep";
 
 interface Payload {
 	name: string;
+	username?: string;
 	email: string;
 	password: string;
 }
@@ -64,6 +66,7 @@ export default function FirstUser({ showProgress }: Props) {
 			initialValues={
 				{
 					name: "",
+					username: "",
 					email: "",
 					password: "",
 				} as any
@@ -103,6 +106,7 @@ export default function FirstUser({ showProgress }: Props) {
 								)}
 							</Field>
 						</div>
+						<UsernameField />
 						<div className="mb-3">
 							<Field name="email" validate={validateEmail()}>
 								{({ field, form }: any) => (

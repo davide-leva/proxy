@@ -395,6 +395,9 @@
 	"email-address": {
 		"defaultMessage": "E-posti aadress"
 	},
+	"email-or-username": {
+		"defaultMessage": "E-post või kasutajanimi"
+	},
 	"empty-search": {
 		"defaultMessage": "Tulemusi ei leitud"
 	},
@@ -411,13 +414,16 @@
 		"defaultMessage": "Kasutajanimed peavad olema unikaalsed"
 	},
 	"error.invalid-auth": {
-		"defaultMessage": "Vale e-post või parool"
+		"defaultMessage": "Valed sisselogimisandmed"
 	},
 	"error.invalid-domain": {
 		"defaultMessage": "Vigane domeen: {domain}"
 	},
 	"error.invalid-email": {
 		"defaultMessage": "Vigane e-posti aadress"
+	},
+	"error.invalid-username": {
+		"defaultMessage": "Kasuta kuni 64 märki. Lubatud on tähed A-Z, numbrid, punktid, sidekriipsud ja alakriipsud."
 	},
 	"error.max-character-length": {
 		"defaultMessage": "Maksimumpikkus on {max} {max, plural, one {tähemärk} other {tähemärki}}"
@@ -946,6 +952,9 @@
 	},
 	"username": {
 		"defaultMessage": "Kasutajanimi"
+	},
+	"username-optional": {
+		"defaultMessage": "Kasutajanimi (valikuline)"
 	},
 	"users": {
 		"defaultMessage": "Kasutajad"

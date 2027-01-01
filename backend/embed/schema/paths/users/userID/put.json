@@ -44,6 +44,9 @@
 						"nickname": {
 							"$ref": "../../../components/user-object.json#/properties/nickname"
 						},
+						"username": {
+							"$ref": "../../../components/user-object.json#/properties/username"
+						},
 						"email": {
 							"$ref": "../../../components/user-object.json#/properties/email"
 						},

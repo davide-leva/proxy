@@ -10,6 +10,7 @@ type User struct {
 	IsDisabled  types.BoolInt     `gorm:"column:is_disabled" json:"is_disabled"`
 	Email       string            `gorm:"column:email" json:"email"`
 	Name        string            `gorm:"column:name" json:"name"`
+	Username    *string           `gorm:"column:username" json:"username,omitempty"`
 	Nickname    string            `gorm:"column:nickname" json:"nickname"`
 	Avatar      string            `gorm:"column:avatar" json:"avatar"`
 	Roles       types.JSONStrings `gorm:"column:roles" json:"roles"`

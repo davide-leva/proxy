@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -72,7 +73,7 @@ func TestLoginOracle(t *testing.T) {
 	if err := database.DB().Create(&plain).Error; err != nil {
 		t.Fatal(err)
 	}
-	want := errs.Auth("Invalid email or password", "error.invalid-auth")
+	want := errs.Auth("Invalid credentials", "error.invalid-auth")
 	for _, identity := range []string{"missing@example.com", "off@example.com", "gone@example.com", "plain@example.com", "ada@example.com"} {
 		secret := "correct-horse"
 		if identity == "ada@example.com" {
@@ -313,7 +314,11 @@ func TestTwoFAAndSetup(t *testing.T) {
 	if len(codes) != 8 {
 		t.Fatalf("codes %v", enabled)
 	}
-	raw, err := Login(TokenRequest{Identity: "root@example.com", Secret: "correct-horse"})
+	username := "root-admin"
+	if _, err := Update(a, row.ID, UpdateUser{Username: &username}); err != nil {
+		t.Fatal(err)
+	}
+	raw, err := Login(TokenRequest{Identity: username, Secret: "correct-horse"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -343,4 +348,62 @@ func mustToken(t *testing.T, id uint) string {
 		t.Fatal(err)
 	}
 	return issued.Token
+}
+
+func TestUsernameLogin(t *testing.T) {
+	openDB(t)
+	a := access.Internal()
+	in := CreateUser{Name: "Ada", Username: "Ada.Dev", Email: "ada@example.com",
+		Auth: &AuthInput{Type: "password", Secret: "correct-horse"}}
+	u, err := Create(nil, in)
+	if err != nil || u.Username == nil || *u.Username != "ada.dev" {
+		t.Fatal(u, err)
+	}
+	login := func(identity string, ok bool) {
+		t.Helper()
+		_, err := Login(TokenRequest{Identity: identity, Secret: in.Auth.Secret})
+		if (err == nil) != ok {
+			t.Fatalf("login %q: %v", identity, err)
+		}
+	}
+	login(" ADA.DEV ", true)
+	login(in.Email, true)
+	for _, name := range []string{"ADA.dev", "ada@example.com", "two words", strings.Repeat("x", 65)} {
+		if _, err := Create(a, CreateUser{Name: "Other", Username: name, Email: "other@example.com"}); err == nil {
+			t.Fatalf("accepted username %q", name)
+		}
+	}
+	other, err := Create(a, CreateUser{Name: "Other", Email: "other@example.com"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Update(a, other.ID, UpdateUser{Username: &in.Username}); err == nil {
+		t.Fatal("duplicate username on update")
+	}
+	name := "ada_2"
+	if _, err := Update(a, u.ID, UpdateUser{Username: &name}); err != nil {
+		t.Fatal(err)
+	}
+	login("ada.dev", false)
+	login(name, true)
+	disabled := true
+	if _, err := Update(a, u.ID, UpdateUser{IsDisabled: &disabled}); err != nil {
+		t.Fatal(err)
+	}
+	login(name, false)
+	disabled = false
+	if _, err := Update(a, u.ID, UpdateUser{Username: new(string), IsDisabled: &disabled}); err != nil {
+		t.Fatal(err)
+	}
+	login(name, false)
+	login(in.Email, true)
+	if _, err := Update(a, other.ID, UpdateUser{Username: &name}); err != nil {
+		t.Fatal(err)
+	}
+	if err := Delete(a, other.ID); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Update(a, u.ID, UpdateUser{Username: &name}); err != nil {
+		t.Fatal(err)
+	}
 }

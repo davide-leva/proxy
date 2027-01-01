@@ -9,6 +9,7 @@ export interface AuthOptions {
 export interface NewUser {
 	name: string;
 	nickname: string;
+	username?: string;
 	email: string;
 	isDisabled?: boolean;
 	auth?: AuthOptions;

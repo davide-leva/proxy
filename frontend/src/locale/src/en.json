@@ -395,6 +395,9 @@
 	"email-address": {
 		"defaultMessage": "Email address"
 	},
+	"email-or-username": {
+		"defaultMessage": "Email or username"
+	},
 	"empty-search": {
 		"defaultMessage": "No results found"
 	},
@@ -411,13 +414,16 @@
 		"defaultMessage": "Authorization Usernames must be unique"
 	},
 	"error.invalid-auth": {
-		"defaultMessage": "Invalid email or password"
+		"defaultMessage": "Invalid credentials"
 	},
 	"error.invalid-domain": {
 		"defaultMessage": "Invalid domain: {domain}"
 	},
 	"error.invalid-email": {
 		"defaultMessage": "Invalid email address"
+	},
+	"error.invalid-username": {
+		"defaultMessage": "Use up to 64 characters including letters A-Z, numbers, periods, hyphens and underscores."
 	},
 	"error.max-character-length": {
 		"defaultMessage": "Maximum length is {max} character{max, plural, one {} other {s}}"
@@ -946,6 +952,9 @@
 	},
 	"username": {
 		"defaultMessage": "Username"
+	},
+	"username-optional": {
+		"defaultMessage": "Username (optional)"
 	},
 	"users": {
 		"defaultMessage": "Users"

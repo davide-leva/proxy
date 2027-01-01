@@ -1,0 +1,9 @@
+operations:
+  - addColumn:
+      table: user
+      column: { name: username, type: string, length: 64, nullable: true }
+  - createIndex:
+      table: user
+      name: user_username_unique
+      columns: [username]
+      unique: true

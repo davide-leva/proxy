@@ -5,7 +5,7 @@ import { Button, LocalePicker, Page, ThemeSwitcher } from "src/components";
 import { useAuthState } from "src/context";
 import { useHealth } from "src/hooks";
 import { intl, T } from "src/locale";
-import { validateEmail, validateString } from "src/modules/Validations";
+import { validateString } from "src/modules/Validations";
 import OidcLogin from "./OidcLogin";
 import styles from "./index.module.css";
 
@@ -79,14 +79,14 @@ function TwoFactorForm() {
 }
 
 function LoginForm() {
-	const emailRef = useRef<HTMLInputElement>(null);
+	const identityRef = useRef<HTMLInputElement>(null);
 	const [formErr, setFormErr] = useState("");
 	const { login } = useAuthState();
 
 	const onSubmit = async (values: any, { setSubmitting }: any) => {
 		setFormErr("");
 		try {
-			await login(values.email, values.password);
+			await login(values.identity, values.password);
 		} catch (err) {
 			if (err instanceof Error) {
 				setFormErr(err.message);
@@ -96,7 +96,7 @@ function LoginForm() {
 	};
 
 	useEffect(() => {
-		emailRef.current?.focus();
+		identityRef.current?.focus();
 	}, []);
 
 	return (
@@ -108,7 +108,7 @@ function LoginForm() {
 			<Formik
 				initialValues={
 					{
-						email: "",
+						identity: "",
 						password: "",
 					} as any
 				}
@@ -117,19 +117,21 @@ function LoginForm() {
 				{({ isSubmitting }) => (
 					<Form>
 						<div className="mb-3">
-							<Field name="email" validate={validateEmail()}>
+							<Field name="identity" validate={validateString(1)}>
 								{({ field, form }: any) => (
 									<label className="form-label">
-										<T id="email-address" />
+										<T id="email-or-username" />
 										<input
 											{...field}
-											ref={emailRef}
-											type="email"
+											ref={identityRef}
+											type="text"
+											autoComplete="username"
+											autoCapitalize="none"
 											required
-											className={`form-control ${form.errors.email && form.touched.email ? " is-invalid" : ""}`}
-											placeholder={intl.formatMessage({ id: "email-address" })}
+											className={`form-control ${form.errors.identity && form.touched.identity ? " is-invalid" : ""}`}
+											placeholder={intl.formatMessage({ id: "email-or-username" })}
 										/>
-										<div className="invalid-feedback">{form.errors.email}</div>
+										<div className="invalid-feedback">{form.errors.identity}</div>
 									</label>
 								)}
 							</Field>
